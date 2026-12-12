@@ -9,7 +9,8 @@ trainiteu/ubuntu:latest
 └── trainiteu/cpp:latest
     └── trainiteu/cpp-conan:latest
         ├── trainiteu/mp-units:latest
-        └── trainiteu/irrlicht:latest
+        ├── trainiteu/irrlicht:latest
+        └── trainiteu/cpp-performance:latest
 ```
 
 Build an image and everything it depends on with `make <image>`, for example `make mp-units`.
@@ -49,6 +50,17 @@ Build an image and everything it depends on with `make <image>`, for example `ma
 
 - OpenGL and X11 development libraries for the Irrlicht workshop
 - Conan profiles switched to the GNU dialect of their standard (`cppstd=gnu23`)
+
+### trainiteu/cpp-performance
+
+- The tools of the High-Performance and Low-Latency C++ workshop: `perf`, `strace`, `ltrace`,
+  `heaptrack`, `hyperfine`, jemalloc, TBB, `numactl` (valgrind comes from `trainiteu/cpp`)
+- The FlameGraph scripts (`FLAMEGRAPH_DIR`) and Google Benchmark's `compare.py` (`GBENCH_COMPARE`)
+- Google Benchmark in the Conan cache, prebuilt for GCC 16 and Clang 23 (libstdc++), RelWithDebInfo
+- `perf` is `linux-perf`, which works with any kernel, not `linux-tools-generic`, whose wrapper
+  looks for the tools of the running kernel, which in a container is the host's
+- Hardware counters work when the host kernel has them: native Linux does, WSL2 and Docker
+  Desktop only when Hyper-V passes the PMU through
 
 ## Usage
 
