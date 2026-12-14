@@ -19,14 +19,17 @@ Build an image and everything it depends on with `make <image>`, for example `ma
 
 ### trainiteu/ubuntu
 
-- Ubuntu 26.04 LTS (Resolute) base
+- Ubuntu 26.10 (Stonking) base, the release that packages the newest released GCC (16.2.0;
+  26.04's `g++-16` is a trunk snapshot)
 - Essential development tools
 - Git, bash completion, development utilities
 - Passwordless `sudo` for the `ubuntu` user
 
 ### trainiteu/cpp
 
-- GCC 16 and Clang 23
+- GCC 16 and Clang 23, always the newest releases, never a trunk snapshot
+- Clang from apt.llvm.org's 26.04 repository (none exists for 26.10 yet), and clangd from the
+  clangd project's release, as apt.llvm.org's needs a library 26.10 does not have
 - CMake 4.4.4 (Kitware's prebuilt release)
 - Debugging tools (gdb, valgrind)
 - Code analysis (cppcheck)
@@ -54,7 +57,10 @@ Build an image and everything it depends on with `make <image>`, for example `ma
 ### trainiteu/cpp-performance
 
 - The tools of the High-Performance and Low-Latency C++ workshop: `perf`, `strace`, `ltrace`,
-  `heaptrack`, `hyperfine`, jemalloc, TBB, `numactl` (valgrind comes from `trainiteu/cpp`)
+  `heaptrack`, `hyperfine`, jemalloc, TBB, `numactl`, `pahole`, `clang-tidy`, `llvm-mca` and
+  `llvm-profdata` (valgrind comes from `trainiteu/cpp`)
+- Tracy's client sources, v0.15.0, in `/opt/tracy` (`TRACY_DIR`); the Tracy GUI runs on the host
+- Intel VTune's command line, `vtune`; hardware event-based sampling needs a native Linux host
 - The FlameGraph scripts (`FLAMEGRAPH_DIR`) and Google Benchmark's `compare.py` (`GBENCH_COMPARE`)
 - Google Benchmark in the Conan cache, prebuilt for GCC 16 and Clang 23 (libstdc++), RelWithDebInfo
 - `perf` is `linux-perf`, which works with any kernel, not `linux-tools-generic`, whose wrapper
