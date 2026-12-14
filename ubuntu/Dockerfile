@@ -3,7 +3,10 @@
 
 # Basic Ubuntu Docker image
 
-ARG UBUNTU_BASE=resolute
+# Ubuntu 26.10 (stonking), not the 26.04 LTS: these images always carry the newest RELEASED
+# compilers, never a trunk snapshot. 26.04's g++-16 is a GCC 16 trunk snapshot
+# (16.0.1 20260322, "experimental"); 26.10 packages the release, 16.2.0.
+ARG UBUNTU_BASE=stonking
 
 FROM ubuntu:${UBUNTU_BASE}
 
