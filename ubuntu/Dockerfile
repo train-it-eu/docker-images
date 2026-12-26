@@ -52,7 +52,7 @@ RUN git lfs install --system
 # Create workspaces directory and set permissions
 RUN sudo mkdir -p ${WORKSPACES} && sudo chown -R ${DOCKER_USER_NAME}:${DOCKER_USER_NAME} ${WORKSPACES}
 
-# custom Bash prompt
-RUN { echo && echo "PS1='\[\033[01;32m\]\u\[\033[00m\] \[\033[01;34m\]\w\[\033[00m\]\$(__git_ps1 \" (%s)\") $ '" ; } >> ~/.bashrc
+# custom Bash prompt; the base image's ~/.bashrc is empty, so nothing else loads __git_ps1
+RUN { echo && echo ". /usr/lib/git-core/git-sh-prompt" && echo "PS1='\[\033[01;32m\]\u\[\033[00m\] \[\033[01;34m\]\w\[\033[00m\]\$(__git_ps1 \" (%s)\") $ '" ; } >> ~/.bashrc
 
 WORKDIR ${WORKSPACES}
