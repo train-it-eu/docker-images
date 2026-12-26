@@ -51,7 +51,7 @@ RUN sudo mkdir -p /etc/apt/keyrings \
     && sudo install-packages intel-oneapi-vtune \
     && vtune --version
 
-# Google Benchmark, the version exercises/conanfile.txt requires, prebuilt for both compilers: a
+# Google Benchmark, the version conanfile.txt of the exercises requires, prebuilt for both compilers: a
 # container's first `conan install` then only writes the CMake files, and builds nothing.
 # - RelWithDebInfo, because a profile without source lines is half a profile
 # - Clang against libstdc++, as the slides were measured: std::experimental::simd is libstdc++'s
