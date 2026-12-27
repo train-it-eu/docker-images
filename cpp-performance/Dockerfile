@@ -39,6 +39,15 @@ RUN sudo git clone --depth 1 https://github.com/brendangregg/FlameGraph ${FLAMEG
 # version must match the GUI's, so it is pinned.
 RUN sudo git clone --depth 1 --branch v0.15.0 https://github.com/wolfpld/tracy.git ${TRACY_DIR}
 
+# Tracy's command-line tools, from the same release: tracy-monitor profiles a program that was not
+# built with the client, tracy-capture records a client without the GUI, and tracy-csvexport
+# prints the zones of a recording. The release's zip does not keep the executable bit.
+RUN curl -fsSL -o /tmp/tracy.zip https://github.com/wolfpld/tracy/releases/download/v0.15.0/linux-0.15.0.zip \
+    && sudo unzip -j /tmp/tracy.zip tracy-monitor tracy-capture tracy-csvexport -d /usr/local/bin \
+    && sudo chmod +x /usr/local/bin/tracy-monitor /usr/local/bin/tracy-capture /usr/local/bin/tracy-csvexport \
+    && rm /tmp/tracy.zip \
+    && tracy-capture -h | head -1
+
 # Intel VTune, from Intel's oneAPI apt repository. Its user-mode sampling (hotspots, threading)
 # works anywhere; hardware event-based sampling (microarchitecture exploration, memory access)
 # needs a native Linux host with the VTune sampling driver or perf events, so it does not work
