@@ -5,7 +5,6 @@ FROM trainiteu/cpp-conan
 
 ENV FLAMEGRAPH_DIR=/opt/FlameGraph
 ENV GBENCH_COMPARE=/opt/benchmark/tools/compare.py
-ENV TRACY_DIR=/opt/tracy
 # Intel VTune's command line (`vtune`); see the VTune step below
 ENV PATH="/opt/intel/oneapi/vtune/latest/bin64:${PATH}"
 
@@ -34,12 +33,7 @@ RUN perf --version
 RUN sudo git clone --depth 1 https://github.com/brendangregg/FlameGraph ${FLAMEGRAPH_DIR} \
     && sudo git clone --depth 1 https://github.com/google/benchmark /opt/benchmark
 
-# Tracy's client sources, which the exercises compile in. The profiler's GUI runs on the
-# trainer's machine and connects to the container, so only the client is needed here. The
-# version must match the GUI's, so it is pinned.
-RUN sudo git clone --depth 1 --branch v0.15.0 https://github.com/wolfpld/tracy.git ${TRACY_DIR}
-
-# Tracy's command-line tools, from the same release: tracy-monitor profiles a program that was not
+# Tracy's command-line tools, v0.15.0, the version of the GUI on the host: tracy-monitor profiles a program that was not
 # built with the client, tracy-capture records a client without the GUI, and tracy-csvexport
 # prints the zones of a recording. The release's zip does not keep the executable bit.
 RUN curl -fsSL -o /tmp/tracy.zip https://github.com/wolfpld/tracy/releases/download/v0.15.0/linux-0.15.0.zip \
@@ -60,13 +54,14 @@ RUN sudo mkdir -p /etc/apt/keyrings \
     && sudo install-packages intel-oneapi-vtune \
     && vtune --version
 
-# Google Benchmark, the version conanfile.txt of the exercises requires, prebuilt for both compilers: a
-# container's first `conan install` then only writes the CMake files, and builds nothing.
+# Google Benchmark and Tracy's client, the versions conanfile.txt of the exercises requires, prebuilt
+# for both compilers: a container's first `conan install` then only writes the CMake files, and
+# builds nothing.
 # - RelWithDebInfo, because a profile without source lines is half a profile
 # - Clang against libstdc++, as the slides were measured: std::experimental::simd is libstdc++'s
 # - Clang 23 warns that benchmark.h's `__COUNTER__` is a C2y extension, and the library builds
 #   with -Werror; the flag does not change the package id, so the exercises' install finds it
-RUN conan install --requires=benchmark/1.9.4 -pr gcc16 -s build_type=RelWithDebInfo -b missing \
-    && conan install --requires=benchmark/1.9.4 -pr clang23 -s build_type=RelWithDebInfo \
-       -s compiler.libcxx=libstdc++11 -c tools.build:cxxflags='["-Wno-c2y-extensions"]' -b missing \
+RUN conan install --requires=benchmark/1.9.4 --requires=tracy/0.15.0 -pr gcc16 -s build_type=RelWithDebInfo -b missing \
+    && conan install --requires=benchmark/1.9.4 --requires=tracy/0.15.0 -pr clang23 -s build_type=RelWithDebInfo \
+       -s compiler.libcxx=libstdc++11 -c 'benchmark/*:tools.build:cxxflags=["-Wno-c2y-extensions"]' -b missing \
     && conan cache clean "*" --source --build --temp

@@ -59,10 +59,11 @@ Build an image and everything it depends on with `make <image>`, for example `ma
 - The tools of the High-Performance and Low-Latency C++ workshop: `perf`, `strace`, `ltrace`,
   `heaptrack`, `hyperfine`, jemalloc, TBB, `numactl`, `pahole`, `clang-tidy`, `llvm-mca` and
   `llvm-profdata` (valgrind comes from `trainiteu/cpp`)
-- Tracy's client sources, v0.15.0, in `/opt/tracy` (`TRACY_DIR`); the Tracy GUI runs on the host
+- Tracy's command-line tools, v0.15.0: `tracy-monitor`, `tracy-capture`, `tracy-csvexport`; the
+  Tracy GUI runs on the host
 - Intel VTune's command line, `vtune`; hardware event-based sampling needs a native Linux host
 - The FlameGraph scripts (`FLAMEGRAPH_DIR`) and Google Benchmark's `compare.py` (`GBENCH_COMPARE`)
-- Google Benchmark in the Conan cache, prebuilt for GCC 16 and Clang 23 (libstdc++), RelWithDebInfo
+- Google Benchmark and Tracy's client in the Conan cache, prebuilt for GCC 16 and Clang 23 (libstdc++), RelWithDebInfo
 - `perf` is `linux-perf`, which works with any kernel, not `linux-tools-generic`, whose wrapper
   looks for the tools of the running kernel, which in a container is the host's
 - Hardware counters work when the host kernel has them: native Linux does, WSL2 and Docker
