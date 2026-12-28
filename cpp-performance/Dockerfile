@@ -19,6 +19,10 @@ RUN sudo install-packages \
     numactl \
     python3-numpy \
     python3-scipy \
+    # The pager of the workshop's demos (cg_annotate, llvm-mca, assembly)
+    less \
+    # systemd-detect-virt, which names the hypervisor
+    systemd \
     # Struct layout, padding and cache-line holes (pahole)
     dwarves \
     # CLANG_VERSION comes from trainiteu/cpp. clang-tidy is not part of clang-tools; llvm brings
